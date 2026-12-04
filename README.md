@@ -38,7 +38,7 @@ flowchart LR
 ## Option A - local (needs Git and Docker Desktop)
 
 ```bash
-git clone https://github.com/<you>/<repo>.git
+git clone https://github.com/AmbaKap/CDNE-churn-platform.git
 cd <repo>
 docker compose -f Docker/docker-compose.yml up --build
 ```
@@ -100,7 +100,7 @@ Everything runs in containers, including the Google Cloud CLI. You need a Google
 
 1. Clone the repo
 ```bash
-git clone https://github.com/<you>/<repo>.git
+git https://github.com/AmbaKap/CDNE-churn-platform.git
 cd <repo>
 ```
 2. Run the setup script. It signs you in to Google Cloud, then creates a Cloud SQL for MySQL instance, a database user and a Cloud Storage bucket in YOUR project, and writes the connection settings to Docker/.env
