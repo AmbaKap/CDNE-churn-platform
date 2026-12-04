@@ -100,7 +100,7 @@ Everything runs in containers, including the Google Cloud CLI. You need a Google
 
 1. Clone the repo
 ```bash
-git https://github.com/AmbaKap/CDNE-churn-platform.git
+git clone https://github.com/AmbaKap/CDNE-churn-platform.git
 cd CDNE-churn-platform
 ```
 2. Run the setup script. It signs you in to Google Cloud, then creates a Cloud SQL for MySQL instance, a database user and a Cloud Storage bucket in YOUR project, and writes the connection settings to Docker/.env
