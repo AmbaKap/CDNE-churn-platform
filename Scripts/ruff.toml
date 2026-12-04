@@ -1,0 +1,10 @@
+# Lint configuration for Scripts/ (used locally and by GitHub Actions)
+target-version = "py311"
+line-length = 110
+
+[lint]
+select = ["E", "F", "W", "I", "B"]   # pycodestyle, pyflakes, warnings, import order, bugbear
+ignore = ["B905"]                    # zip() over chart axes is meant to stop at the shorter list
+
+[lint.isort]
+known-first-party = ["clean_datasets", "db", "eda", "ingest", "load_staging"]

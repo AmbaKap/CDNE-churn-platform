@@ -1,0 +1,42 @@
+{
+  "run_utc": "2026-12-03T00:11:44+00:00",
+  "landing_zone": "data/raw",
+  "sources": [
+    {
+      "source": "churn",
+      "file": "ecommerce_customer_churn_dataset.csv",
+      "required": true,
+      "status": "downloaded",
+      "url": "https://www.kaggle.com/api/v1/datasets/download/dhairyajeetsingh/ecommerce-customer-behavior-dataset",
+      "pseudonymised_columns": [],
+      "rows": 50000,
+      "columns": 25,
+      "bytes": 6062280,
+      "retrieved_utc": "2026-12-03T00:11:46+00:00"
+    },
+    {
+      "source": "worldcities",
+      "file": "worldcities.csv",
+      "required": false,
+      "status": "downloaded",
+      "url": "https://simplemaps.com/static/data/world-cities/basic/simplemaps_worldcities_basicv1.91.4.zip",
+      "pseudonymised_columns": [],
+      "rows": 50250,
+      "columns": 11,
+      "bytes": 4240992,
+      "retrieved_utc": "2026-12-03T00:11:47+00:00"
+    },
+    {
+      "source": "worldbank",
+      "file": "wb_country_income.csv",
+      "required": true,
+      "status": "downloaded",
+      "url": "https://api.worldbank.org/v2/country/AUS;CAN;DEU;FRA;GBR;IND;JPN;USA?format=json&per_page=100",
+      "pseudonymised_columns": [],
+      "rows": 8,
+      "columns": 6,
+      "bytes": 649,
+      "retrieved_utc": "2026-12-03T00:11:48+00:00"
+    }
+  ]
+}

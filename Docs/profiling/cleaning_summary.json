@@ -1,0 +1,243 @@
+{
+  "generated_utc": "2026-12-03T00:11:56+00:00",
+  "churn_dataset": {
+    "source_file": "ecommerce_customer_churn_dataset.csv",
+    "steps": [
+      {
+        "step": "Schema check",
+        "rows_affected": 0,
+        "action": "All 25 expected columns present; renamed to snake_case",
+        "detail": {
+          "unexpected_columns_dropped": []
+        }
+      },
+      {
+        "step": "Trim whitespace in text columns",
+        "rows_affected": 0,
+        "action": "Leading/trailing spaces removed"
+      },
+      {
+        "step": "Domain validation",
+        "rows_affected": 0,
+        "action": "Rows with invalid categorical values removed",
+        "detail": {
+          "gender_not_in_domain": 0,
+          "country_not_supported": 0,
+          "signup_quarter_invalid": 0,
+          "churned_not_0_1": 0,
+          "city_missing": 0,
+          "city_in_multiple_countries": 0
+        }
+      },
+      {
+        "step": "Exact duplicate rows",
+        "rows_affected": 0,
+        "action": "Removed"
+      },
+      {
+        "step": "Customer ID",
+        "rows_affected": 50000,
+        "action": "Generated C000001..C050000 in file order"
+      },
+      {
+        "step": "Implausible age",
+        "rows_affected": 50,
+        "action": "Set to NULL outside 13-100; dq_age_flag = 1 for these and missing ages",
+        "detail": {
+          "below_13": 30,
+          "above_100": 20,
+          "already_missing": 2495
+        }
+      },
+      {
+        "step": "Percent / score range 0-100",
+        "rows_affected": 237,
+        "action": "Clipped to [0, 100]; dq_rate_clipped_flag = 1",
+        "detail": {
+          "cart_abandonment_rate": {
+            "above_100": 30,
+            "below_0": 0
+          },
+          "discount_usage_rate": {
+            "above_100": 207,
+            "below_0": 0
+          },
+          "returns_rate": {
+            "above_100": 0,
+            "below_0": 0
+          },
+          "email_open_rate": {
+            "above_100": 0,
+            "below_0": 0
+          },
+          "social_media_engagement_score": {
+            "above_100": 0,
+            "below_0": 0
+          }
+        }
+      },
+      {
+        "step": "Negative total_purchases",
+        "rows_affected": 40,
+        "action": "Set to NULL; dq_purchases_invalid_flag = 1",
+        "detail": {
+          "non_integer_values_left_unchanged": 11241
+        }
+      },
+      {
+        "step": "Negative values in non-negative measures",
+        "rows_affected": 0,
+        "action": "Set to NULL"
+      },
+      {
+        "step": "Round to storage precision",
+        "rows_affected": 225,
+        "action": "Rounded to the DECIMAL scale of the MySQL column (removes float artefacts)",
+        "detail": {
+          "membership_years": 100,
+          "session_duration_avg": 0,
+          "pages_per_session": 0,
+          "cart_abandonment_rate": 0,
+          "total_purchases": 0,
+          "average_order_value": 25,
+          "discount_usage_rate": 0,
+          "returns_rate": 100,
+          "email_open_rate": 0,
+          "social_media_engagement_score": 0,
+          "mobile_app_usage": 0,
+          "lifetime_value": 0,
+          "credit_balance": 0
+        }
+      },
+      {
+        "step": "Required (NOT NULL) columns",
+        "rows_affected": 0,
+        "action": "Verified complete",
+        "detail": {
+          "columns": [
+            "gender",
+            "country",
+            "city",
+            "membership_years",
+            "login_frequency",
+            "cart_abandonment_rate",
+            "average_order_value",
+            "lifetime_value",
+            "churned",
+            "signup_quarter"
+          ]
+        }
+      }
+    ],
+    "rows_in": 50000,
+    "columns_in": 25,
+    "missing_values_after_cleaning": {
+      "age": 2545,
+      "session_duration_avg": 3399,
+      "pages_per_session": 3000,
+      "wishlist_items": 4000,
+      "total_purchases": 40,
+      "days_since_last_purchase": 3000,
+      "discount_usage_rate": 3500,
+      "returns_rate": 4491,
+      "email_open_rate": 2528,
+      "customer_service_calls": 168,
+      "product_reviews_written": 3500,
+      "social_media_engagement_score": 6000,
+      "mobile_app_usage": 5000,
+      "payment_method_diversity": 2500,
+      "credit_balance": 5500
+    },
+    "extreme_outliers_3xIQR_kept": {
+      "total_purchases": 108,
+      "average_order_value": 78,
+      "returns_rate": 127,
+      "lifetime_value": 202,
+      "wishlist_items": 17,
+      "days_since_last_purchase": 465,
+      "customer_service_calls": 19,
+      "product_reviews_written": 36
+    },
+    "rows_out": 50000,
+    "churn_rate_pct": 28.9
+  },
+  "city_population": {
+    "source_file": "worldcities.csv",
+    "steps": [
+      {
+        "step": "Filter to 8 source countries",
+        "rows_affected": 19173,
+        "action": "Kept rows whose iso2 is one of the source countries"
+      },
+      {
+        "step": "Population validity",
+        "rows_affected": 126,
+        "action": "Non-numeric or non-positive population treated as missing"
+      },
+      {
+        "step": "Match source cities",
+        "rows_affected": 40,
+        "action": "Matched on country + accent-insensitive city name or alias; kept the most populous candidate",
+        "detail": {
+          "cities_with_multiple_candidates": 1
+        }
+      }
+    ],
+    "rows_in": 50250,
+    "cities_total": 40,
+    "cities_matched": 40,
+    "unmatched_cities": []
+  },
+  "country_reference": {
+    "source_file": "wb_country_income.csv",
+    "steps": [
+      {
+        "step": "Duplicate countries",
+        "rows_affected": 0,
+        "action": "Kept the last row per ISO3 code"
+      },
+      {
+        "step": "Map to source countries",
+        "rows_affected": 8,
+        "action": "Matched the 8 churn-dataset countries by ISO3; region and income group both taken from the World Bank",
+        "detail": {
+          "Australia": {
+            "region": "East Asia & Pacific",
+            "wb_income_group": "High income"
+          },
+          "Canada": {
+            "region": "North America",
+            "wb_income_group": "High income"
+          },
+          "France": {
+            "region": "Europe & Central Asia",
+            "wb_income_group": "High income"
+          },
+          "Germany": {
+            "region": "Europe & Central Asia",
+            "wb_income_group": "High income"
+          },
+          "India": {
+            "region": "South Asia",
+            "wb_income_group": "Lower middle income"
+          },
+          "Japan": {
+            "region": "East Asia & Pacific",
+            "wb_income_group": "High income"
+          },
+          "UK": {
+            "region": "Europe & Central Asia",
+            "wb_income_group": "High income"
+          },
+          "USA": {
+            "region": "North America",
+            "wb_income_group": "High income"
+          }
+        }
+      }
+    ],
+    "rows_in": 8,
+    "countries_total": 8,
+    "retrieved_utc": "2026-12-03T00:11:48+00:00"
+  }
+}

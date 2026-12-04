@@ -1,0 +1,11 @@
+# Runtime dependencies (installed into the pipeline container by Docker/Dockerfile)
+pandas>=2.0
+numpy>=1.24
+matplotlib>=3.7                            # EDA / profiling charts
+PyMySQL>=1.1
+cryptography>=41.0                         # PyMySQL: MySQL 8 caching_sha2_password auth
+requests>=2.31                             # ingestion: HTTP downloads and APIs
+beautifulsoup4>=4.12                       # ingestion: Simplemaps download page scraping
+google-cloud-storage>=2.10                 # ingestion: upload to Cloud Storage (cloud runs)
+cloud-sql-python-connector[pymysql]>=1.9   # Cloud SQL connection without the Auth Proxy
+streamlit>=1.50                            # dashboard (BI/app.py)

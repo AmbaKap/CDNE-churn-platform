@@ -1,0 +1,18 @@
+# secrets
+Docker/.env
+Docker/.env.*
+!Docker/.env.example
+
+# data: downloaded by Scripts/ingest.py and regenerated on every run
+data/raw/*
+data/clean/*
+!data/raw/.gitkeep
+!data/clean/.gitkeep
+
+# python / tooling
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/

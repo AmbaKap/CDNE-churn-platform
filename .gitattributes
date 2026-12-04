@@ -1,0 +1,5 @@
+# Shell scripts run inside Linux containers: always check them out with LF line
+# endings, even on Windows, or bash fails with "$'\r': command not found".
+*.sh   text eol=lf
+*.sql  text eol=lf
+*.yml  text eol=lf

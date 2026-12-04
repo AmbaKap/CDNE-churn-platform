@@ -1,0 +1,11 @@
+# Build context exclusions for Docker/Dockerfile (BuildKit reads <Dockerfile>.dockerignore)
+**
+!Docker/requirements.txt
+!Scripts/**
+Scripts/**/__pycache__
+
+!Docker/requirements.txt
+!Scripts/**
+Scripts/**/__pycache__
+!BI/**
+BI/**/__pycache__

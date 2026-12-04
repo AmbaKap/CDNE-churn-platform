@@ -1,0 +1,137 @@
+# All commands run from the repository root, e.g.:
+#
+#   Local (default):  docker compose -f Docker/docker-compose.yml up --build
+#   Google Cloud:     see README.md, "Option B"
+#
+# Settings come from Docker/.env if it exists (copy Docker/.env.example);
+# every value has a working default, so the local option needs no .env at all.
+name: churn-platform
+
+services:
+  # ---------------------------------------------------------------- Option A
+  # Local MySQL 8.0, configured like Cloud SQL (GTID on, row-based binlog)
+  mysql:
+    image: mysql:8.0
+    command: ["--gtid-mode=ON", "--enforce-gtid-consistency=ON", "--binlog-format=ROW"]
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-local-root-change-me}
+      DB_USER: ${DB_USER:-churn_app}
+      DB_PASSWORD: ${DB_PASSWORD:-churn-local-password}
+    ports:
+      - "127.0.0.1:${DB_PORT:-3306}:3306"     # for Workbench; this machine only
+    volumes:
+      - ./mysql-init:/docker-entrypoint-initdb.d:ro
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+
+  # Pipeline against the local MySQL: ingest -> profile -> clean -> oltp -> ddl -> stage -> dml -> validate
+  pipeline:
+    build:
+      context: ..
+      dockerfile: Docker/Dockerfile
+    image: churn-pipeline:latest
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      DB_HOST: mysql
+      DB_PORT: "3306"
+      DB_USER: ${DB_USER:-churn_app}
+      DB_PASSWORD: ${DB_PASSWORD:-churn-local-password}
+      SNAPSHOT_DATE: ${SNAPSHOT_DATE:-2025-12-13}
+      PIPELINE_STEPS: ${PIPELINE_STEPS:-}
+      INGEST_OFFLINE: ${INGEST_OFFLINE:-}
+      KAGGLE_DATASET: ${KAGGLE_DATASET:-dhairyajeetsingh/ecommerce-customer-behavior-dataset}
+      KAGGLE_USERNAME: ${KAGGLE_USERNAME:-}
+      KAGGLE_KEY: ${KAGGLE_KEY:-}
+      SIMPLEMAPS_URL: ${SIMPLEMAPS_URL:-}
+    volumes:
+      - ..:/app                                # outputs (data/, Docs/profiling/) appear on the host
+
+  # Dashboard against the local MySQL: starts after the pipeline has finished successfully
+  dashboard:
+    image: churn-pipeline:latest
+    build:
+      context: ..
+      dockerfile: Docker/Dockerfile
+    depends_on:
+      mysql:
+        condition: service_healthy
+      pipeline:
+        condition: service_completed_successfully
+    environment:
+      DB_HOST: mysql
+      DB_PORT: "3306"
+      DB_USER: ${DB_USER:-churn_app}
+      DB_PASSWORD: ${DB_PASSWORD:-churn-local-password}
+    ports:
+      - "127.0.0.1:${DASHBOARD_PORT:-8501}:8501"
+    volumes:
+      - ..:/app
+    command: ["streamlit", "run", "BI/app.py", "--server.port=8501", "--server.address=0.0.0.0",
+              "--server.headless=true", "--browser.gatherUsageStats=false"]
+
+  # ---------------------------------------------------------------- Option B
+  # Google Cloud SDK, for creating / deleting your own Cloud SQL instance and bucket.
+  # Your gcloud login is kept in the gcloud_config volume between runs.
+  gcloud:
+    profiles: ["cloud"]
+    image: gcr.io/google.com/cloudsdktool/google-cloud-cli:slim
+    working_dir: /app
+    volumes:
+      - ..:/app
+      - gcloud_config:/root/.config/gcloud
+
+  # Pipeline against Cloud SQL (Cloud SQL Python Connector), raw files also uploaded to Cloud Storage
+  pipeline-cloud:
+    profiles: ["cloud"]
+    build:
+      context: ..
+      dockerfile: Docker/Dockerfile
+    image: churn-pipeline:latest
+    environment:
+      PIPELINE_TARGET: cloudsql
+      INSTANCE_CONNECTION_NAME: ${INSTANCE_CONNECTION_NAME:-}
+      DB_USER: ${CLOUD_DB_USER:-}
+      DB_PASSWORD: ${CLOUD_DB_PASSWORD:-}
+      GCP_PROJECT: ${GCP_PROJECT:-}
+      GOOGLE_CLOUD_PROJECT: ${GCP_PROJECT:-}
+      GCS_BUCKET: ${GCS_BUCKET:-}
+      SNAPSHOT_DATE: ${SNAPSHOT_DATE:-2025-12-13}
+      PIPELINE_STEPS: ${PIPELINE_STEPS:-}
+      INGEST_OFFLINE: ${INGEST_OFFLINE:-}
+      KAGGLE_DATASET: ${KAGGLE_DATASET:-dhairyajeetsingh/ecommerce-customer-behavior-dataset}
+      KAGGLE_USERNAME: ${KAGGLE_USERNAME:-}
+      KAGGLE_KEY: ${KAGGLE_KEY:-}
+      SIMPLEMAPS_URL: ${SIMPLEMAPS_URL:-}
+    volumes:
+      - ..:/app
+      - gcloud_config:/root/.config/gcloud:ro
+  
+  # Dashboard against Cloud SQL (run after pipeline-cloud)
+  dashboard-cloud:
+    profiles: ["cloud"]
+    image: churn-pipeline:latest
+    build:
+      context: ..
+      dockerfile: Docker/Dockerfile
+    environment:
+      PIPELINE_TARGET: cloudsql
+      INSTANCE_CONNECTION_NAME: ${INSTANCE_CONNECTION_NAME:-}
+      DB_USER: ${CLOUD_DB_USER:-}
+      DB_PASSWORD: ${CLOUD_DB_PASSWORD:-}
+      GOOGLE_CLOUD_PROJECT: ${GCP_PROJECT:-}
+    ports:
+      - "127.0.0.1:${DASHBOARD_PORT:-8501}:8501"
+    volumes:
+      - ..:/app
+      - gcloud_config:/root/.config/gcloud:ro
+    command: ["streamlit", "run", "BI/app.py", "--server.port=8501", "--server.address=0.0.0.0",
+              "--server.headless=true", "--browser.gatherUsageStats=false"]
+volumes:
+  mysql_data:
+  gcloud_config:
