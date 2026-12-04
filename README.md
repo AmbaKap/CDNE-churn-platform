@@ -109,6 +109,7 @@ cd CDNE-churn-platform
 docker compose -f Docker/docker-compose.yml run --rm gcloud bash Scripts/gcp/create_cloudsql_instance.sh
 ```
 You will have to sign in to your Google account when this runs. When asked what Google Auth Library can access, click `Select all`.
+When asked for your project id, look in your console and search for the id starting with `project- `. Enter the id INCLUDING the `project-`
 
 3. Build container and run pipeline
 ```bash

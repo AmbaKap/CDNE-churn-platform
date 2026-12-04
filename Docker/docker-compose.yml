@@ -131,7 +131,8 @@ services:
       - ..:/app
       - gcloud_config:/root/.config/gcloud:ro
     command: ["streamlit", "run", "BI/app.py", "--server.port=8501", "--server.address=0.0.0.0",
-              "--server.headless=true", "--browser.gatherUsageStats=false"]
+              "--server.headless=true", "--browser.gatherUsageStats=false",
+              "--server.enableCORS=false", "--server.enableXsrfProtection=false"]
 volumes:
   mysql_data:
   gcloud_config:
