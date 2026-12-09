@@ -4,6 +4,9 @@
 --  MySQL has GROUP BY ... WITH ROLLUP and GROUPING(), but no CUBE and no
 --  aggregate FILTER clause, so CUBE is emulated with UNION ALL and filters
 --  use SUM(CASE ...).
+-- if viewing on workbench, depending on the version you use,
+-- some lines show an x that are a cosmetic flag which 
+	-- is not an issue with MySQL 8.0+
 -- =====================================================================
 
 -- 1. ROLL-UP  Region > Country > City, with subtotals and grand total

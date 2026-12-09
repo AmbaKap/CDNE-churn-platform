@@ -5,7 +5,6 @@
 --  Schema: churn_oltp (separate from the churn_dw / churn_staging warehouse)
 --
 --  The operational database whose events would produce the project's data.
---  Only variables from the project's datasets are modelled:
 --    [churn]      ecommerce_customer_churn_dataset.csv
 --    [simplemaps] worldcities.csv (Simplemaps Basic World Cities)
 --    [reference]  region and World Bank FY2027 income group (as in the DML)

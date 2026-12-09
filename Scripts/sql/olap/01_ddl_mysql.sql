@@ -9,10 +9,8 @@
 --                   of the star so the warehouse contains only star objects
 --
 --  Every object name is schema-qualified, so no default database is needed:
---      mysql -h 127.0.0.1 -u <user> -p < Scripts/sql/olap/01_ddl_mysql.sql
---  or open the file in MySQL Workbench / Cloud SQL Studio and Execute All.
---
---  This script DROPS and recreates every table and view it owns.
+-- run pipeline or open the file in MySQL Workbench / Cloud SQL Studio and Execute All.
+
 -- =====================================================================
 
 CREATE DATABASE IF NOT EXISTS churn_staging CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;

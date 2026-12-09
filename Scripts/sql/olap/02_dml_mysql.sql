@@ -17,6 +17,9 @@
 	-- SET @snapshot_date = '2026-03-31';
 
 -- SOURCE Scripts/sql/olap/02_dml_mysql.sql;
+
+-- if viewing on workbench: depending on the version you use,
+-- some lines show an x that are a cosmetic flag which is not an issue with MySQL 8.0+
 -- =====================================================================
 
 SET NAMES utf8mb4;
