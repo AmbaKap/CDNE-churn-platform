@@ -8,10 +8,15 @@ An end-to-end data platform for customer churn analysis: automated ingestion fro
 A fresh clone contains only code and documentation: no data, reports or database. Running the pipeline creates them:
 
 data/raw/: the downloaded source files
+
 data/clean/: the cleaned staging files
+
 Docs/profiling/: the ingestion manifest, EDA report and cleaning summary
 
 A clone with all outputs is in the `.zip` file in the Canvas submission.
+
+Link to the repository: https://github.com/AmbaKap/CDNE-churn-platform
+
 
 > **Presentation video:** located in the top level of the repo.
 
