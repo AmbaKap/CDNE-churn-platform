@@ -5,7 +5,7 @@ platform# E-commerce Customer Churn — Cloud-Native Data Platform
 
 An end-to-end data platform for customer churn analysis: automated ingestion from three public sources, profiling and data-quality handling, a normalized OLTP schema, a dimensional OLAP star schema in MySQL (local Docker or Google Cloud SQL), an interactive Streamlit dashboard reading the star schema live, and CI/CD with GitHub Actions.
 
-> **Presentation video:** _link to be added_ 
+> **Presentation video:** located in the top level of the repo.
 
 ## Architecture
 
