@@ -227,7 +227,7 @@ right.altair_chart(alt.Chart(deciles).mark_line(point=True).encode(
 # ---- geography and high-risk segments
 left, right = st.columns(2)
 with left:
-    st.subheader("By Region and Country")
+    st.subheader("By Country")
     st.dataframe(query(f"""
         SELECT g.region, g.country, SUM(f.customer_count) AS customers,
                {CHURN_RATE} AS churn_rate_pct
