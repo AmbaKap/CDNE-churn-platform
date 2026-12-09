@@ -1,9 +1,17 @@
-platform# E-commerce Customer Churn — Cloud-Native Data Platform
+# E-commerce Customer Churn — Cloud-Native Data Platform
 
 <!-- After pushing to GitHub, replace <you>/<repo> to show the CI status:
 [![CI](https://github.com/<you>/<repo>/actions/workflows/ci.yml/badge.svg)](https://github.com/<you>/<repo>/actions/workflows/ci.yml) -->
 
 An end-to-end data platform for customer churn analysis: automated ingestion from three public sources, profiling and data-quality handling, a normalized OLTP schema, a dimensional OLAP star schema in MySQL (local Docker or Google Cloud SQL), an interactive Streamlit dashboard reading the star schema live, and CI/CD with GitHub Actions.
+
+A fresh clone contains only code and documentation: no data, reports or database. Running the pipeline creates them:
+
+data/raw/: the downloaded source files
+data/clean/: the cleaned staging files
+Docs/profiling/: the ingestion manifest, EDA report and cleaning summary
+
+A clone with all outputs is in the `.zip` file in the Canvas submission.
 
 > **Presentation video:** located in the top level of the repo.
 
